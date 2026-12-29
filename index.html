@@ -303,7 +303,40 @@ html[data-ev="1"] #gmbg,html[data-ev="1"] #cybg,html[data-ev="1"] #grain{display
 .evg button{width:100%;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:800;letter-spacing:.04em;color:#1a0b2e;background:linear-gradient(#ffb347,#ff7a1a);cursor:pointer}
 #nzov{position:fixed;inset:0;z-index:55;background:#060606}
 #nzov iframe{border:0;width:100%;height:100%;display:block;background:#060606}
-@media (prefers-reduced-motion:reduce){.evp *{animation:none!important}}
+/* Update 33: Winternacht */
+html[data-evw="1"]{background:#050a16!important}html[data-evw="1"] body{background:transparent!important}
+#wbg{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#060e22 0%,#0e2248 46%,#1a3a68 76%,#2a4f82 100%)}
+html[data-evw="1"] #wbg{display:block}
+#wbg svg,#wbg canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.wst{animation:evtw 3.6s ease-in-out infinite}
+.evp.evw{background:linear-gradient(180deg,#060e22 0%,#0e2248 46%,#1a3a68 76%,#2a4f82 100%);color:#e4f0ff}
+html[data-evw="1"] .evp.evw{background:transparent}
+.evw,.evw *{-webkit-user-select:none;user-select:none}
+main.ev:has(.evw) .top{color:#e4f0ff}
+main.ev:has(.evw) .top .sb,main.ev:has(.evw) .top .mb{color:#e4f0ff;background:rgba(8,18,38,.5);border-color:rgba(160,205,255,.35)}
+main.ev:has(.evw) .pgd i{background:#cfe6ff}main.ev:has(.evw) .pgd i.on{background:#7cc8ff}
+.evw .evtag{color:#9fd2ff}
+.evw .evh{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:200!important;letter-spacing:.06em!important;color:#eaf5ff!important;text-shadow:0 0 14px rgba(150,205,255,.55),0 0 40px rgba(110,170,240,.3)!important}
+.evw .evsub{color:#d3e6fa}
+.evw.evsc .evsub,.evw .evsc .evsub,.evw .evsc .evtag{text-shadow:0 1px 6px #050a16,0 0 14px #050a16}
+.evw .evg{background:rgba(7,16,34,.78);border-color:rgba(150,200,255,.34);box-shadow:0 0 26px rgba(110,170,240,.14)}
+.evw .evg h2,.evw .evsc h2.evh2,.evw h2.evh2{color:#9fd2ff!important}
+.evw .evg p,.evw .evpgp,.evw .evab p,.evw .evab ul{color:#d3e6fa}
+.evw .evg .evgp i.on{background:#7cc8ff;box-shadow:0 0 8px rgba(124,200,255,.7)}
+.evw .evg button,.evw .evr .evb{color:#06142a;background:linear-gradient(#cfe9ff,#7cc8ff)}
+.evw .evr,.evw .evaf{background:rgba(7,16,34,.78);border-color:rgba(150,200,255,.24);color:#e4f0ff}
+.evw .evr.cur{border-color:rgba(150,210,255,.85);box-shadow:0 0 18px rgba(110,170,240,.25)}
+.evw .evr.ok{border-color:rgba(140,230,200,.5)}
+.evw .evr.ok .evn{background:#8fe3cc;color:#07201a}
+.evw .evr.cur .evn{background:#7cc8ff;color:#06142a}
+.evw .evr .evn{color:#d3e6fa}.evw .evr .evt b{color:#eaf5ff}.evw .evr .evt span{color:#a9c4e2}
+.evw .evaf em{color:#9fd2ff}.evw .evab{background:rgba(7,16,34,.6)}
+.evw .evbar i{background:linear-gradient(90deg,#4aa3e8,#cfe9ff);box-shadow:0 0 10px rgba(124,200,255,.7)}
+.evw .evg .evsm{color:#a9c4e2}
+.whint{margin:12px 0 0;font-size:13px;color:#a9c4e2}
+.wbt{display:flex;justify-content:center;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.wbt button{border:1px solid rgba(160,205,255,.4);background:rgba(8,18,38,.55);color:#e4f0ff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.evp *,.wst{animation:none!important}}
 html.pgdrag .top,html.pgdrag .row,html.pgdrag .card,html.pgdrag .bn,html.pgdrag .sh,html.pgdrag button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.pgdrag #gmbg *,html.pgdrag #glbg *,html.pgdrag #gmbg,html.pgdrag #glbg,html.pgdrag #grain i{animation-play-state:paused!important}
 #app,#pgn{will-change:auto}html.pgdrag #app,html.pgdrag #pgn{will-change:transform}
@@ -1016,8 +1049,9 @@ const designView=()=>{const d=dsg(),m=mode(),ac=D.ac||'off',b=(on,a,i,t)=>`<butt
     const ex=D.artists.slice(0,3);h+=`<h2>Vorschau</h2>`+(ex.length?ex.map(a=>`<div class="row"><div class="grow"><div class="t">${anm(a)}</div><div class="m">${a.albums.length} Alben${genreOf(a)?' · '+esc(genreOf(a)):''}</div></div></div>`).join(''):'<p class="m">Noch keine Künstler.</p>')}
   return h};
 const backupView=()=>`<button class="back" data-a="tab" data-i="rate">‹ Zurück</button><h1>Sicherung</h1><p class="sub">Sichere deine Bewertungen in einer Datei oder spiele eine Sicherung wieder ein.</p>`+backupBlock();
-const VER='32';
+const VER='33';
 const UPD=[
+{v:'33',t:'Winternacht',d:'Der Event-Tab zeigt jetzt eine ruhige Winternacht mit Schnee, den du wegwischen kannst.',n:['Neu: Der Event-Tab sieht jetzt aus wie eine Winternacht mit Mond, Sternen, verschneiten Bergen und Eiszapfen. Es gibt keine Weihnachtsdeko und keine bunten Lichter.','Neu: Der Schnee fällt von oben. Eine Eisschicht liegt über dem Bild. Wenn du mit dem Finger oder der Maus darüber wischst, schmilzt sie weg, und der Schnee weicht deinem Finger aus. Nach einer Weile friert sie wieder zu.','Neu: Unter dem Titel gibt es „Neu vereisen“ und „Schnee anhalten“. Bei reduzierter Bewegung im System fällt der Schnee nicht.','Hinweis: Das Halloween-Design bleibt erhalten und kommt mit dem nächsten Halloween-Event zurück.']},
 {v:'32',t:'Cyberpunk',d:'Ein neues Design in zwei Looks ersetzt Glas, dazu zwei kleine Korrekturen.',n:['Neu: Design „Cyberpunk“ mit zwei Looks. „Stadt“ hat Neon-Gelb, abgeschrägte Ecken und eine Skyline im Hintergrund. „Netz“ hat Cyan, fallende Zeichen und einen Gitterboden. Den Look wählst du im Design-Menü, dort lässt sich auch die Hintergrund-Bewegung abschalten.','Geändert: Das Design Glas ist weg. Wer Glas eingestellt hatte, sieht jetzt Cyberpunk.','Neu: Im Archiv gibt es oben den Knopf „Event-Archiv“. Er ist jetzt immer erreichbar, nicht mehr nur im Event-Tab.','Behoben: Wenn du aus dem Event-Tab ins Archiv gehst und es schließt, landest du wieder im Event-Tab statt auf der ersten Seite.','Behoben: Das Notiz-Symbol im runden Knopf auf der Albumseite sitzt jetzt mittig.']},
 {v:'31',t:'Halloween',d:'Das Halloween-Event ist da, dazu aufgeräumte Kopfzeilen und mehr Platz für Albumtitel.',n:['Neu: Ein Halloween-Event wurde hinzugefügt. Alles dazu steht im Event-Tab, auch das Event-Archiv.','Neu: Die Künstlerseite zeigt unter der Überschrift, wie viele Künstler es gibt.','Geändert: Die Knöpfe „Bewertungen“ und „Künstlerliste“ oben fallen weg, weil man zwischen den Seiten wischen kann. Die Sortierung rückt nach oben.','Geändert: Auf der Albumseite sitzen „Studio“ und „Notiz“ jetzt als schmale Knöpfe unter dem Cover. Der Albumtitel bekommt dadurch mehr Platz. Alben ohne Cover zeigen die Knöpfe in einer Reihe unter dem Titel.']},
 {v:'30.4',t:'Retro und Event-Tab aufgeräumt',d:'Retro passt jetzt auf schmale Handys, im Event-Tab fliegen Fledermäuse und Geist wieder richtig.',n:['Behoben: Im Retro-Design wurden Buttons im Sicherungs-Hinweis, auf der Sicherungs-Seite und Zeilen im Menü am rechten Rand abgeschnitten. Sie brechen jetzt um und passen auch bei schmalen Bildschirmen.','Behoben: Die Fledermäuse im Event-Tab haben wieder beide Flügel und schlagen richtig.','Behoben: Die Spinne hat wieder ihre Beine (und rote Augen).','Geändert: Der Geist schwebt nicht mehr auf und ab, sondern fliegt langsam eine feste Route über den Himmel.','Geprüft: Im Gemächlich-Design steht kein Gras oder keine Blume mehr im Fluss, auch bei sehr schmalen und breiten Bildschirmen.']},
@@ -1698,6 +1732,7 @@ function evPre(){const S=evState(),t=S==='pre'?'Coming soon':S==='on'?'Es ist so
   return `<div class="evp">${EVSVG()}<div class="evc"><p class="evtag">Halloween-Event</p><h1 class="evh">${t}</h1><p class="evsub">${sub}</p>${cd}${wh?'<p class="evwhen">'+wh+'</p>':''}${gm}</div></div>`}
 /* Update 31: Halloween (Nachtschicht mit fünf Nächten, Varianten, Event-Archiv) */
 const EVU=[
+{v:'33',t:'Winternacht',d:'Nach dem Halloween-Event zeigt der Event-Tab eine Winternacht.',n:['Neu: Ruhige Winternacht mit Schnee und Eis, kein Weihnachtsdesign.','Neu: Der Schnee lässt sich wegwischen und friert wieder zu.','Geändert: Nach dem Event wird der Tab nicht mehr im Halloween-Look gezeigt.']},
 {v:'32',t:'Cyberpunk Halloween',d:'Die Belohnung für Nacht 3 gehört jetzt zum neuen Design Cyberpunk.',n:['Geändert: Nacht 3 schaltet „Cyberpunk Halloween“ frei statt „Glas Halloween“. Wer Nacht 3 schon geschafft hat, hat sie sofort.','Neu: Die Halloween-Variante gibt es für beide Looks, Stadt und Netz, mit Kürbis-Orange und Violett, Fledermäusen und einem Neon-Kürbis. In der Stadt steht ein Kürbis-Mond hinter der Skyline, im Netz fallen auch Kreuze und Totenköpfe.']},
 {v:'31',t:'Halloween-Event',d:'Das erste Halloween-Event: ein Kameraspiel, fünf Belohnungen und eine Trophäenjagd.',n:['Neu: Das Minispiel Nachtschicht mit fünf Nächten. Du überwachst das Gebäude mit Kameras, Flurlicht und Tür, sammelst im Handbuch Hinweise auf die Gestalten und löst bei einem Stromausfall das Kabelrätsel. Jede Nacht schaltet die nächste frei.','Neu: Belohnungen. Nacht 1 bis 4 schalten Halloween-Farbvarianten von Standard, Nothing, Glas und Retro frei, Nacht 5 die Halloween-Variante von Gemächlich und das Spiel dauerhaft. Die Varianten bleiben für immer.','Neu: Gemächlich Halloween mit Spukhaus, Geistern, Fledermäusen und einem seltenen Blutmond.','Neu: Sechs Event-Trophäen, eine davon versteckt.','Neu: Das Event-Archiv hier im Event-Tab.','Geändert: Der Event-Tab zeigt jetzt Spiel, Herausforderungen und Fortschritt.','Hinweis: Das Spiel bleibt nach dem Event nur für alle, die alle fünf Nächte geschafft haben. Der Fortschritt liegt vorerst nur auf diesem Gerät.']},
 {v:'30.2',t:'Event-Tab',d:'Der Event-Tab mit Halloween-Design und Countdown.',n:['Neu: Der Event-Tab ganz rechts mit eigenem Halloween-Design, das immer gleich aussieht.','Neu: Countdown bis zum Eventstart am 20. Oktober.','Neu: Spukhaus, Friedhof, Vogelscheuche, Geist, Fledermäuse und ein leuchtender Kürbis.']}];
@@ -1712,14 +1747,71 @@ addEventListener('message',e=>{const d=e.data;if(!d||e.origin!==location.origin|
 const eaView=()=>{let h=`<button class="back" data-a="mar">‹ Archiv</button><h1>Event-Archiv</h1><p class="sub">Alles zu den Events und mit welchem Update sie kamen.</p><div class="tabs"><button class="ghost" data-a="axall" data-i="1">Alle aufklappen</button><button class="ghost" data-a="axall" data-i="0">Alle zuklappen</button></div>`;
   EVU.forEach(u=>{const o=arx.has('ev'+u.v);h+=`<div class="arc"><div class="fold" data-a="axt" data-i="ev${u.v}"><span class="chev">${o?'▾':'▸'}</span><span class="pill">Update ${u.v}</span><span class="grow">${esc(u.t)}</span></div>`+(o?`<div class="body"><p class="m" style="font-size:14px">${esc(u.d)}</p>${arBody(u)}</div>`:'')+`</div>`});return h};
 function evView(){const S=evState();if(S==='pre')return evPre();
-  const pr=nzProg(),perm=pr>=5,can=S==='on'||perm,got=k=>D.tr&&D.tr[k]!=null,tc=['ev:n1','ev:n2','ev:n3','ev:n4','ev:n5','ev:pow'].filter(got).length,
-  t=S==='on'?'Es ist so weit':'Bis nächstes Jahr',sub=S==='on'?'Das Halloween-Event läuft. Das Gebäude braucht einen Nachtwächter.':'Das Halloween-Event ist vorbei. Danke fürs Mitgruseln.',
+  const WI=S==='end',pr=nzProg(),perm=pr>=5,can=S==='on'||perm,got=k=>D.tr&&D.tr[k]!=null,tc=['ev:n1','ev:n2','ev:n3','ev:n4','ev:n5','ev:pow'].filter(got).length,
+  t=WI?'Winternacht':'Es ist so weit',sub=WI?'Draußen ist es still geworden. Der Schnee liegt über dem Archiv.':'Das Halloween-Event läuft. Das Gebäude braucht einen Nachtwächter.',
+  wx=WI?`<p class="whint">Wisch mit dem Finger oder der Maus über das Eis.</p><div class="wbt"><button data-a="wfr">Neu vereisen</button><button data-a="wsn">${wSnowOn()?'Schnee anhalten':'Schnee starten'}</button></div>`:'',
   gm=can?`<div class="evg"><h2>Nachtschicht</h2><p>Überstehe fünf Nächte im Gebäude. Kameras, Flurlicht und Tür kosten Strom. Im Handbuch sammelst du, was du über die Gestalten herausfindest.</p><div class="evgp" aria-label="${pr} von 5 Nächten überstanden">${[0,1,2,3,4].map(k=>'<i'+(k<pr?' class="on"':'')+'></i>').join('')}</div><button data-a="nzo">${perm?'Nochmal spielen':pr>0?'Weiterspielen (Nacht '+(pr+1)+')':'Spielen'}</button>${S==='end'?'<p class="evsm">Das Spiel bleibt dauerhaft, weil du alle fünf Nächte überstanden hast.</p>':''}</div>`:`<div class="evg"><h2>Nachtschicht</h2><p>Das Spiel ist mit dem Event gegangen. Die Belohnungen, die du dir verdient hast, bleiben.</p></div>`,
   rows=NZN.map(([nm,des],k)=>{const done=pr>k,cur=can&&pr===k;return `<div class="evr${done?' ok':cur?' cur':''}"><i class="evn">${done?'✓':k+1}</i><div class="evt"><b>Nacht ${k+1}</b><span>Belohnung: ${nm}</span></div>${done&&(des!=='retro'||snkBest()>=10)?`<button class="evb" data-a="hva" data-i="${des}">Anwenden</button>`:''}</div>`}).join(''),
   sec=`<div class="evr${got('ev:pow')?' ok':' sec'}"><i class="evn">${got('ev:pow')?'✓':'?'}</i><div class="evt"><b>${got('ev:pow')?'Stromsparer':'Geheime Herausforderung'}</b><span>${got('ev:pow')?'Nacht 5 mit über 10 % Strom überstanden':'Noch nicht gefunden'}</span></div></div>`,
   pct=Math.round((pr+(got('ev:pow')?1:0))/6*100),
   ar=EVU.map(u=>{const o=arx.has('ev'+u.v);return `<div class="evaf" data-a="axt" data-i="ev${u.v}"><span>${o?'▾':'▸'}</span><b>${esc(u.t)}</b><em>kam mit Update ${u.v}</em></div>`+(o?`<div class="evab"><p>${esc(u.d)}</p><ul>${u.n.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:'')}).join('');
-  return `<div class="evp evs">${EVSVG()}<div class="evc evsc"><p class="evtag">Halloween-Event</p><h1 class="evh">${t}</h1><p class="evsub">${sub}</p>${gm}<div class="evch"><h2 class="evh2">Herausforderungen</h2>${rows}${sec}<h2 class="evh2">Fortschritt</h2><div class="evbar"><i style="width:${pct}%"></i></div><p class="evpgp">${pr} von 5 Nächten · ${tc} von 6 Event-Trophäen</p><h2 class="evh2">Event-Archiv</h2>${ar}</div></div></div>`}
+  return `<div class="evp evs${WI?' evw':''}">${WI?'':EVSVG()}<div class="evc evsc"><p class="evtag">${WI?'Winter':'Halloween-Event'}</p><h1 class="evh">${t}</h1><p class="evsub">${sub}</p>${wx}${gm}<div class="evch"><h2 class="evh2">Herausforderungen</h2>${rows}${sec}<h2 class="evh2">Fortschritt</h2><div class="evbar"><i style="width:${pct}%"></i></div><p class="evpgp">${pr} von 5 Nächten · ${tc} von 6 Event-Trophäen</p><h2 class="evh2">Event-Archiv</h2>${ar}</div></div></div>`}
+/* Update 33: Winternacht (Schnee und Eis, wegwischbar) */
+const wSnowOn=()=>{try{return localStorage.getItem('coda_snow')!=='0'}catch(e){return true}};
+const wRM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const WS={el:null,fc:null,fx:null,sc:null,sx:null,tex:null,fl:[],w:0,h:0,dpr:1,raf:0,px:-999,py:-999,lx:null,ly:null,last:0,t:0,rg:0,gr:0};
+const wSky=()=>{let st='';for(let i=0;i<70;i++){st+='<circle class="wst" cx="'+((i*97+13)%390)+'" cy="'+((i*53+7)%360)+'" r="'+(0.5+(i%5)*.26).toFixed(1)+'" fill="#e4f0ff" opacity="'+(0.35+(i%4)*.18).toFixed(2)+'" style="animation-delay:-'+((i%9)*.4).toFixed(1)+'s"/>'}
+  let ic='';for(let i=0;i<13;i++){const x=i*31+6,l=14+((i*37)%26);ic+='<path d="M'+x+' 0L'+(x+9)+' 0L'+(x+4.5)+' '+l+'Z"/>'}
+  return `<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="wmg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/></radialGradient><linearGradient id="wfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc4ea" stop-opacity="0"/><stop offset="1" stop-color="#9fc4ea" stop-opacity=".3"/></linearGradient></defs>${st}
+  <circle cx="292" cy="132" r="92" fill="url(#wmg)"/><circle cx="292" cy="132" r="31" fill="#eef6ff"/><circle cx="282" cy="124" r="5.5" fill="#c9dcf2" opacity=".7"/><circle cx="302" cy="142" r="7.5" fill="#c9dcf2" opacity=".55"/><circle cx="300" cy="118" r="3.4" fill="#c9dcf2" opacity=".6"/>
+  <path d="M0 470L40 405L80 440L140 336L200 430L250 378L300 450L350 396L390 432V760H0Z" fill="#0d1d3a"/>
+  <path d="M140 336L121 372L134 366L142 379L152 364L162 373Z M250 378L236 402L246 398L252 409L260 396L267 404Z M40 405L28 424L38 420L43 428L51 418Z M350 396L338 418L348 414L354 422L362 412Z" fill="#a9cdf0" opacity=".6"/>
+  <path d="M0 540Q90 506 190 534T390 516V760H0Z" fill="#14294d"/>
+  <path d="M0 610Q120 566 230 600T390 584V760H0Z" fill="#1d3a66"/>
+  <path d="M0 690Q100 656 210 680T390 664V760H0Z" fill="#294b7c"/>
+  <rect x="0" y="420" width="390" height="340" fill="url(#wfg)"/>
+  <g fill="#cfe6ff" opacity=".55">${ic}</g></svg>`};
+function wTex(){const w=WS.w,h=WS.h,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(150,190,235,.17)');g.addColorStop(1,'rgba(185,215,250,.24)');x.fillStyle=g;x.fillRect(0,0,w,h);
+  for(let i=0;i<46;i++){const px=Math.random()*w,py=Math.random()*h,r=40+Math.random()*110,b=x.createRadialGradient(px,py,0,px,py,r);b.addColorStop(0,'rgba(225,240,255,.09)');b.addColorStop(1,'rgba(225,240,255,0)');x.fillStyle=b;x.fillRect(px-r,py-r,r*2,r*2)}
+  const n=Math.min(2600,Math.round(w*h/700));for(let i=0;i<n;i++){x.fillStyle='rgba(255,255,255,'+(0.04+Math.random()*.16).toFixed(2)+')';x.beginPath();x.arc(Math.random()*w,Math.random()*h,0.4+Math.random()*1.3,0,6.3);x.fill()}
+  x.strokeStyle='rgba(255,255,255,.3)';x.lineCap='round';
+  for(let i=0;i<16;i++){const cx=(i%2?Math.random()*.25:.75+Math.random()*.25)*w,cy=Math.random()*h,L=18+Math.random()*30;x.lineWidth=1;x.beginPath();for(let a=0;a<6;a++){const an=a*Math.PI/3,ex=cx+Math.cos(an)*L,ey=cy+Math.sin(an)*L;x.moveTo(cx,cy);x.lineTo(ex,ey);for(const t of[.45,.72]){const bx=cx+Math.cos(an)*L*t,by=cy+Math.sin(an)*L*t,bl=L*(.36-t*.2);for(const d of[-1,1]){x.moveTo(bx,by);x.lineTo(bx+Math.cos(an+d*.9)*bl,by+Math.sin(an+d*.9)*bl)}}}x.stroke()}
+  let v=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.max(w,h)*.72);v.addColorStop(0,'rgba(235,245,255,0)');v.addColorStop(1,'rgba(235,245,255,.34)');x.fillStyle=v;x.fillRect(0,0,w,h);
+  return c}
+function wPaint(now){if(!WS.sx)return;if(!now){if(!WS.pp){WS.pp=1;requestAnimationFrame(()=>{WS.pp=0;wPaint(true)})}return}const c=WS.sx;c.globalCompositeOperation='source-over';c.clearRect(0,0,WS.w,WS.h);c.drawImage(WS.tex,0,0);c.globalCompositeOperation='destination-in';c.drawImage(WS.mk,0,0);c.globalCompositeOperation='source-over'}
+function wFrost(){if(!WS.mx)return;WS.mx.globalCompositeOperation='source-over';WS.mx.fillStyle='#fff';WS.mx.fillRect(0,0,WS.w,WS.h);WS.gr=0;wPaint(true)}
+function wFlakes(){const n=Math.max(45,Math.min(130,Math.round(WS.w*WS.h/9500)));WS.fl=[];for(let i=0;i<n;i++){const z=Math.random();WS.fl.push({x:Math.random()*WS.w,y:Math.random()*WS.h,r:.9+z*2.2,v:16+z*46,ph:Math.random()*6.3,sw:6+z*14,vx:0,a:.45+z*.5})}}
+function wSize(force){if(!WS.el)return;const w=innerWidth,h=innerHeight;if(!force&&WS.w&&w===WS.w&&Math.abs(h-WS.h)<120)return;WS.w=w;WS.h=h;WS.dpr=Math.min(devicePixelRatio||1,2);
+  WS.sc.width=w;WS.sc.height=h;WS.mk.width=w;WS.mk.height=h;WS.fc.width=Math.round(w*WS.dpr);WS.fc.height=Math.round(h*WS.dpr);WS.fx.setTransform(WS.dpr,0,0,WS.dpr,0,0);WS.tex=wTex();wFrost();wFlakes();wDraw()}
+function wBuild(){if(WS.el)return;const d=document.createElement('div');d.id='wbg';d.setAttribute('aria-hidden','true');d.innerHTML=wSky()+'<canvas id="wfr"></canvas><canvas id="wsn"></canvas>';document.body.insertBefore(d,document.body.firstChild);
+  WS.el=d;WS.sc=d.querySelector('#wfr');WS.fc=d.querySelector('#wsn');WS.sx=WS.sc.getContext('2d');WS.mk=document.createElement('canvas');WS.mx=WS.mk.getContext('2d');WS.fx=WS.fc.getContext('2d');wSize(true);
+  addEventListener('resize',()=>wSize(false));
+  const pt=(x,y)=>{WS.px=x;WS.py=y};
+  addEventListener('mousemove',e=>{if(!wOn())return;pt(e.clientX,e.clientY);if(e.buttons&1)wWipe(e.clientX,e.clientY)},{passive:true});
+  addEventListener('mousedown',e=>{if(!wOn()||e.button)return;WS.lx=null;wWipe(e.clientX,e.clientY)},{passive:true});
+  addEventListener('mouseup',()=>{WS.lx=null});
+  addEventListener('mouseleave',()=>{WS.px=-999;WS.lx=null});
+  addEventListener('touchstart',e=>{if(!wOn())return;WS.lx=null;const t=e.touches[0];if(t){pt(t.clientX,t.clientY);wWipe(t.clientX,t.clientY)}},{passive:true});
+  addEventListener('touchmove',e=>{if(!wOn())return;const t=e.touches[0];if(t){pt(t.clientX,t.clientY);wWipe(t.clientX,t.clientY)}},{passive:true});
+  const te=()=>{WS.px=-999;WS.lx=null};addEventListener('touchend',te,{passive:true});addEventListener('touchcancel',te,{passive:true})}
+const wOn=()=>document.documentElement.dataset.evw==='1'&&!document.getElementById('nzov');
+function wWipe(x,y){const c=WS.mx;if(!c)return;const R=Math.max(26,Math.min(44,WS.w*.085)),sx=x*WS.w/innerWidth,sy=y*WS.h/innerHeight;c.globalCompositeOperation='destination-out';
+  const dot=(a,b)=>{const g=c.createRadialGradient(a,b,R*.35,a,b,R);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(a-R,b-R,R*2,R*2)};
+  if(WS.lx!=null){const dx=sx-WS.lx,dy=sy-WS.ly,n=Math.min(40,Math.ceil(Math.hypot(dx,dy)/(R*.35)));for(let i=1;i<=n;i++)dot(WS.lx+dx*i/n,WS.ly+dy*i/n)}else dot(sx,sy);
+  WS.lx=sx;WS.ly=sy;c.globalCompositeOperation='source-over';WS.gr=140;wPaint()}
+function wDraw(){const c=WS.fx;if(!c)return;c.clearRect(0,0,WS.w,WS.h);c.fillStyle='#fff';for(const f of WS.fl){c.globalAlpha=f.a;c.beginPath();c.arc(f.x,f.y,f.r,0,6.3);c.fill()}c.globalAlpha=1}
+function wTick(ts){WS.raf=0;if(!wOn()||!wSnowOn()||wRM()||document.hidden){WS.last=0;if(wOn()&&!wSnowOn()){wDraw()}return}
+  const dt=Math.min(.05,WS.last?(ts-WS.last)/1000:.016);WS.last=ts;WS.t+=dt;const wind=Math.sin(WS.t*.35)*10+4,W=WS.w,H=WS.h;
+  for(const f of WS.fl){f.ph+=dt*(0.8+f.r*.25);let vx=Math.sin(f.ph)*f.sw+wind*(.4+f.r*.2)+f.vx;
+    const dx=f.x-WS.px,dy=f.y-WS.py,d2=dx*dx+dy*dy;if(d2<9000){const d=Math.sqrt(d2)||1,k=(1-d/95)*260;f.vx+=dx/d*k*dt;f.y+=dy/d*k*dt*.6}
+    f.vx*=Math.pow(.2,dt);f.x+=vx*dt;f.y+=f.v*dt;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}if(f.x<-8)f.x=W+8;else if(f.x>W+8)f.x=-8}
+  wDraw();
+  WS.rg+=dt;if(WS.gr>0&&WS.rg>.4){WS.rg=0;WS.gr--;const c=WS.mx;c.globalCompositeOperation='source-over';c.globalAlpha=.06;c.fillStyle='#fff';c.fillRect(0,0,WS.w,WS.h);c.globalAlpha=1;wPaint(true)}
+  WS.raf=requestAnimationFrame(wTick)}
+function wSync(){const on=document.documentElement.dataset.evw==='1';if(!on){if(WS.raf){cancelAnimationFrame(WS.raf);WS.raf=0}return}
+  wBuild();wSize(false);if(wSnowOn()&&!wRM()){if(!WS.raf)WS.raf=requestAnimationFrame(wTick)}else{if(WS.raf){cancelAnimationFrame(WS.raf);WS.raf=0}wDraw()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wSync()});
 let evLast=evState(),evWas=false;
 function evTick(){const S=evState();if(S!==evLast){evLast=S;if(st.t==='ev'&&!menuOpen){R();return}}
   const d=Math.max(0,EV0-Date.now()),q=Math.floor(d/1000),p=n=>n<10?'0'+n:''+n,v={d:String(Math.floor(q/86400)),h:p(Math.floor(q%86400/3600)),m:p(Math.floor(q%3600/60)),s:p(q%60)};
@@ -1779,7 +1871,7 @@ function R(){
     else if(!menuOpen&&prevMenu&&hkeys[hidx]==='dummy'){try{hidx--;history.back()}catch(e){}}
     else if(menuOpen&&!prevMenu){try{hidx++;hkeys.length=hidx;hkeys[hidx]='dummy';history.pushState({dummy:1,i:hidx},'')}catch(e){}}}
   const A=D.artists.find(x=>x.id===st.a),B=A&&A.albums.find(x=>x.id===st.b);let h=pageBody();
-  {const ap=document.getElementById('app');ap.className=(!A&&st.t==='ev')?'ev':'';document.documentElement.dataset.ev=(!A&&st.t==='ev')?'1':'0';{const isEv=!A&&st.t==='ev';if(isEv!==evWas){evWas=isEv;if(isEv){const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content='#0b0613'}else if(window.__ap)window.__ap()}}}document.getElementById('app').innerHTML=topbar()+(st.t==='bk'&&!A||st.t==='ev'&&!A?'':bnote())+h+menuHtml()+flHtml();document.documentElement.dataset.mq=D.mq?'1':'0';mqInit();trCheck();selEnh();if(st.t==='ev'&&!A)evTick();{const eb=document.getElementById('ed');if(eb){eb.focus();eb.select()}const hr=document.querySelector('.row.hl');if(hr)hr.scrollIntoView({block:'center'})}
+  {const ap=document.getElementById('app');ap.className=(!A&&st.t==='ev')?'ev':'';document.documentElement.dataset.ev=(!A&&st.t==='ev')?'1':'0';document.documentElement.dataset.evw=(!A&&st.t==='ev'&&evState()==='end')?'1':'0';{const isEv=!A&&st.t==='ev';if(isEv!==evWas){evWas=isEv;if(isEv){const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=evState()==='end'?'#050a16':'#0b0613'}else if(window.__ap)window.__ap()}}}document.getElementById('app').innerHTML=topbar()+(st.t==='bk'&&!A||st.t==='ev'&&!A?'':bnote())+h+menuHtml()+flHtml();document.documentElement.dataset.mq=D.mq?'1':'0';mqInit();trCheck();selEnh();wSync();if(st.t==='ev'&&!A)evTick();{const eb=document.getElementById('ed');if(eb){eb.focus();eb.select()}const hr=document.querySelector('.row.hl');if(hr)hr.scrollIntoView({block:'center'})}
   if(focusA){focusA=0;const q=document.getElementById('ain');if(q)q.focus()}
   if(focusQ){focusQ=0;const q=document.getElementById('q');if(q)q.focus()}
   {const nx=document.getElementById('ntx')||document.getElementById('nteTx');if(nx)nx.focus()}
@@ -1905,6 +1997,8 @@ document.addEventListener('click',e=>{
   else if(a==='tst'){D.tst=D.tst||{};D.tst.on=i==='1'?1:0;if(!D.tst.on){D.tst.hr=null;D.tst.moon=''}gemSky()}
   else if(a==='tse'){D.tst=D.tst||{};D.tst.ev=i||null}
   else if(a==='nzo'){nzOpen()}
+  else if(a==='wfr'){wFrost()}
+  else if(a==='wsn'){try{localStorage.setItem('coda_snow',wSnowOn()?'0':'1')}catch(e){}}
   else if(a==='tsh'){D.tst=D.tst||{};D.tst.hr=i===''?null:+i}
   else if(a==='tsm'){D.tst=D.tst||{};D.tst.moon=i;gemSky()}
   else if(a==='tsr'){(D.tsu||[]).forEach(id=>{if(D.tr)delete D.tr[id];D.trn=(D.trn||[]).filter(x=>x!==id)});D.tsu=[];toast('Test-Freischaltungen zurückgesetzt.')}
